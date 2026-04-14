@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactNode } from "react";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { SessionStoreProvider } from "./stores/session-store";
 
@@ -20,8 +21,10 @@ type AppProvidersProps = {
 
 export function AppProviders({ children }: AppProvidersProps) {
   return (
-    <QueryClientProvider client={queryClient}>
-      <SessionStoreProvider>{children}</SessionStoreProvider>
-    </QueryClientProvider>
+    <SafeAreaProvider>
+      <QueryClientProvider client={queryClient}>
+        <SessionStoreProvider>{children}</SessionStoreProvider>
+      </QueryClientProvider>
+    </SafeAreaProvider>
   );
 }

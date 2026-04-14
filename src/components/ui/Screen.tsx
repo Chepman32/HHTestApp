@@ -1,30 +1,21 @@
 import { ReactNode } from "react";
-import {
-  Platform,
-  StatusBar,
-  StyleSheet,
-  View,
-  ViewStyle,
-} from "react-native";
+import { StyleSheet, ViewStyle } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { colors, spacing } from "../../theme";
+import { colors } from "../../theme";
 
 type ScreenProps = {
   children: ReactNode;
   style?: ViewStyle;
 };
 
-const statusBarInset =
-  Platform.OS === "android" ? (StatusBar.currentHeight ?? spacing.lg) : spacing.xxl;
-
 export function Screen({ children, style }: ScreenProps) {
-  return <View style={[styles.screen, style]}>{children}</View>;
+  return <SafeAreaView edges={["top"]} style={[styles.screen, style]}>{children}</SafeAreaView>;
 }
 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: colors.background,
-    paddingTop: statusBarInset,
   },
 });

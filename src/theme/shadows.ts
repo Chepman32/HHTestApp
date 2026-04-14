@@ -1,12 +1,12 @@
 export const shadows = {
   card: {
-    shadowColor: "#1b1710",
-    shadowOpacity: 0.08,
-    shadowRadius: 24,
+    shadowColor: "#1f1b2d",
+    shadowOpacity: 0.05,
+    shadowRadius: 12,
     shadowOffset: {
       width: 0,
-      height: 10,
+      height: 4,
     },
-    elevation: 4,
+    elevation: 2,
   },
 } as const;

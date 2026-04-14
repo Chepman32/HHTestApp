@@ -1,25 +1,23 @@
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { StyleSheet, View } from "react-native";
 
 import { colors, radii, spacing } from "../../theme";
 import { Text } from "./Text";
 
 type StatChipProps = {
-  label: string;
+  kind: "likes" | "comments";
   value: number;
   isActive?: boolean;
 };
 
-export function StatChip({ label, value, isActive = false }: StatChipProps) {
+export function StatChip({ kind, value, isActive = false }: StatChipProps) {
+  const iconName = kind === "likes" && isActive ? "heart" : kind === "likes" ? "heart-outline" : "comment-outline";
+  const iconColor = kind === "likes" && isActive ? colors.danger : colors.textMuted;
+
   return (
     <View style={[styles.chip, isActive ? styles.chipActive : undefined]}>
-      <Text
-        variant="caption"
-        tone={isActive ? "accent" : "muted"}
-        style={styles.label}
-      >
-        {label}
-      </Text>
-      <Text variant="bodyStrong">{value}</Text>
+      <MaterialCommunityIcons color={iconColor} name={iconName} size={13} />
+      <Text variant="meta">{value}</Text>
     </View>
   );
 }
@@ -28,17 +26,17 @@ const styles = StyleSheet.create({
   chip: {
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing.xs,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xs,
+    gap: 4,
+    minHeight: 22,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
     borderRadius: radii.pill,
     backgroundColor: colors.chip,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
   chipActive: {
-    backgroundColor: colors.accentSoft,
-  },
-  label: {
-    textTransform: "uppercase",
-    letterSpacing: 0.5,
+    backgroundColor: colors.dangerSoft,
+    borderColor: "#ffc3d6",
   },
 });

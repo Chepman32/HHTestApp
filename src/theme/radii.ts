@@ -1,6 +1,6 @@
 export const radii = {
-  sm: 10,
-  md: 16,
-  lg: 24,
+  sm: 8,
+  md: 12,
+  lg: 16,
   pill: 999,
 } as const;

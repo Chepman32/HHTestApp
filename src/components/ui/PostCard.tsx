@@ -1,3 +1,4 @@
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Image, StyleSheet, View } from "react-native";
 
 import { Post } from "../../types/api";
@@ -24,47 +25,49 @@ export function PostCard({ post }: PostCardProps) {
 
         <View style={styles.headerCopy}>
           <View style={styles.authorRow}>
-            <Text variant="bodyStrong" numberOfLines={1} style={styles.authorName}>
+            <Text variant="meta" numberOfLines={1} style={styles.authorName}>
               {post.author.displayName}
             </Text>
             {post.author.isVerified ? (
-              <View style={styles.verifiedBadge}>
-                <Text variant="caption" tone="inverse">
-                  V
-                </Text>
-              </View>
+              <MaterialCommunityIcons
+                color={colors.accent}
+                name="check-decagram"
+                size={14}
+                style={styles.verifiedBadge}
+              />
             ) : null}
           </View>
-          <Text variant="meta" tone="muted" numberOfLines={1}>
-            @{post.author.username}
-          </Text>
         </View>
       </View>
 
+      <Image source={{ uri: post.coverUrl }} style={styles.cover} />
+
       <View style={styles.copyBlock}>
-        <Text variant="cardTitle">{post.title}</Text>
+        <Text variant="bodyStrong" style={styles.title}>
+          {post.title}
+        </Text>
         {locked ? (
           <View style={styles.lockedBlock}>
             <Text variant="caption" tone="accent" style={styles.lockedLabel}>
               paid
             </Text>
-            <Text variant="bodyStrong">Контент доступен по подписке</Text>
-            <Text variant="body" tone="muted">
-              Оформите доступ к tier, чтобы прочитать публикацию целиком.
+            <Text variant="meta" style={styles.lockedTitle}>
+              Контент доступен по подписке
+            </Text>
+            <Text variant="meta" tone="muted">
+              Доступ откроется после оплаты.
             </Text>
           </View>
         ) : (
-          <Text variant="body" tone="muted">
+          <Text variant="meta" tone="muted" numberOfLines={3}>
             {post.preview}
           </Text>
         )}
       </View>
 
-      <Image source={{ uri: post.coverUrl }} style={styles.cover} />
-
       <View style={styles.footer}>
-        <StatChip label="likes" value={post.likesCount} isActive={post.isLiked} />
-        <StatChip label="comments" value={post.commentsCount} />
+        <StatChip kind="likes" value={post.likesCount} isActive={post.isLiked} />
+        <StatChip kind="comments" value={post.commentsCount} />
       </View>
     </View>
   );
@@ -73,21 +76,22 @@ export function PostCard({ post }: PostCardProps) {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
-    borderRadius: radii.lg,
+    borderRadius: radii.md,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: spacing.md,
-    marginBottom: spacing.md,
+    overflow: "hidden",
+    marginBottom: 10,
     ...shadows.card,
   },
   header: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: spacing.md,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
   },
   headerCopy: {
     flex: 1,
-    marginLeft: spacing.sm,
+    marginLeft: 8,
   },
   authorRow: {
     flexDirection: "row",
@@ -97,41 +101,41 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   verifiedBadge: {
-    marginLeft: spacing.xs,
-    width: 18,
-    height: 18,
-    borderRadius: radii.pill,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: colors.accent,
+    marginLeft: 4,
   },
   copyBlock: {
-    gap: spacing.sm,
+    gap: 4,
+    paddingHorizontal: 10,
+    paddingTop: 7,
+    paddingBottom: 10,
+  },
+  title: {
+    lineHeight: 19,
   },
   lockedBlock: {
     backgroundColor: colors.surfaceMuted,
     borderWidth: 1,
     borderColor: colors.border,
-    borderStyle: "dashed",
-    borderRadius: radii.md,
-    padding: spacing.md,
-    gap: spacing.xs,
+    borderRadius: radii.sm,
+    padding: 10,
+    gap: 2,
   },
   lockedLabel: {
     textTransform: "uppercase",
-    letterSpacing: 0.8,
+    letterSpacing: 0.6,
+  },
+  lockedTitle: {
+    marginTop: 2,
   },
   cover: {
     width: "100%",
-    aspectRatio: 1.48,
-    borderRadius: radii.md,
+    aspectRatio: 1.62,
     backgroundColor: colors.overlay,
-    marginTop: spacing.md,
-    marginBottom: spacing.md,
   },
   footer: {
     flexDirection: "row",
-    flexWrap: "wrap",
-    gap: spacing.sm,
+    gap: 6,
+    paddingHorizontal: 10,
+    paddingBottom: 10,
   },
 });

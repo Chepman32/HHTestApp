@@ -18,7 +18,7 @@ function getInitials(name: string) {
     .join("");
 }
 
-export function Avatar({ uri, name, size = 52 }: AvatarProps) {
+export function Avatar({ uri, name, size = 28 }: AvatarProps) {
   const [hasError, setHasError] = useState(false);
   const initials = useMemo(() => getInitials(name), [name]);
 

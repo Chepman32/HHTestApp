@@ -1,3 +1,4 @@
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { observer } from "mobx-react-lite";
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, View } from "react-native";
@@ -102,10 +103,24 @@ function FeedScreenBase() {
 function FeedHeader() {
   return (
     <View style={styles.header}>
-      <Text variant="display">Лента</Text>
-      <Text variant="body" tone="muted" style={styles.headerBody}>
-        Свежие публикации авторов, на которых вы подписаны.
-      </Text>
+      <View style={styles.topBar} />
+      <View style={styles.tabRow}>
+        <View style={[styles.tab, styles.tabActive]}>
+          <Text variant="caption" tone="inverse">
+            Все
+          </Text>
+        </View>
+        <View style={styles.tab}>
+          <Text variant="caption" tone="muted">
+            Бесплатно
+          </Text>
+        </View>
+        <View style={styles.tab}>
+          <Text variant="caption" tone="muted">
+            Платные
+          </Text>
+        </View>
+      </View>
     </View>
   );
 }
@@ -113,6 +128,7 @@ function FeedHeader() {
 function EmptyState() {
   return (
     <View style={styles.emptyState}>
+      <MaterialCommunityIcons color={colors.accent} name="image-search-outline" size={56} />
       <Text variant="title">Публикаций пока нет</Text>
       <Text variant="body" tone="muted" style={styles.emptyBody}>
         Как только у ваших авторов появится новый контент, он отобразится здесь.
@@ -188,20 +204,38 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   content: {
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: 10,
     paddingBottom: spacing.xxl,
   },
   header: {
-    paddingBottom: spacing.xl,
-    gap: spacing.sm,
+    paddingBottom: 12,
   },
-  headerBody: {
-    maxWidth: 320,
+  topBar: {
+    height: 4,
+    marginHorizontal: -10,
+    marginBottom: 10,
+    backgroundColor: colors.accent,
+  },
+  tabRow: {
+    flexDirection: "row",
+    gap: 8,
+  },
+  tab: {
+    paddingHorizontal: 13,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: colors.chip,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  tabActive: {
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
   },
   emptyState: {
     paddingVertical: spacing.xxl,
     alignItems: "center",
-    gap: spacing.sm,
+    gap: spacing.md,
   },
   emptyBody: {
     textAlign: "center",
@@ -219,6 +253,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
     borderRadius: 999,
-    backgroundColor: colors.text,
+    backgroundColor: colors.accent,
   },
 });
