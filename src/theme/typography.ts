@@ -1,17 +1,7 @@
 export const typography = {
-  display: {
-    fontSize: 34,
-    lineHeight: 40,
-    fontWeight: "700",
-  },
   title: {
     fontSize: 20,
     lineHeight: 26,
-    fontWeight: "700",
-  },
-  cardTitle: {
-    fontSize: 16,
-    lineHeight: 22,
     fontWeight: "700",
   },
   body: {

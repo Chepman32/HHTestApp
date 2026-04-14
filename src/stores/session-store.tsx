@@ -1,6 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { makeAutoObservable, runInAction } from "mobx";
-import { observer } from "mobx-react-lite";
 import { ReactNode, createContext, useContext, useEffect, useState } from "react";
 
 import { setApiAuthToken } from "../lib/api/client";
@@ -52,7 +51,7 @@ type SessionStoreProviderProps = {
   children: ReactNode;
 };
 
-const SessionStoreProviderBase = ({ children }: SessionStoreProviderProps) => {
+export function SessionStoreProvider({ children }: SessionStoreProviderProps) {
   const [store] = useState(() => new SessionStore());
 
   useEffect(() => {
@@ -64,9 +63,7 @@ const SessionStoreProviderBase = ({ children }: SessionStoreProviderProps) => {
       {children}
     </SessionStoreContext.Provider>
   );
-};
-
-export const SessionStoreProvider = observer(SessionStoreProviderBase);
+}
 
 export function useSessionStore() {
   const store = useContext(SessionStoreContext);

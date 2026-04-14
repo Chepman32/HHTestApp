@@ -12,6 +12,8 @@ import { colors, spacing } from "../../theme";
 import { Post } from "../../types/api";
 import { fetchPosts } from "./api";
 
+const PAGE_SIZE = 10;
+
 function FeedScreenBase() {
   const sessionStore = useSessionStore();
 
@@ -21,7 +23,7 @@ function FeedScreenBase() {
     initialPageParam: undefined as string | undefined,
     queryFn: ({ pageParam }) =>
       fetchPosts({
-        limit: 10,
+        limit: PAGE_SIZE,
         cursor: pageParam,
       }),
     getNextPageParam: (lastPage) =>
@@ -128,7 +130,11 @@ function FeedHeader() {
 function EmptyState() {
   return (
     <View style={styles.emptyState}>
-      <MaterialCommunityIcons color={colors.accent} name="image-search-outline" size={56} />
+      <MaterialCommunityIcons
+        color={colors.accent}
+        name="image-search-outline"
+        size={56}
+      />
       <Text variant="title">Публикаций пока нет</Text>
       <Text variant="body" tone="muted" style={styles.emptyBody}>
         Как только у ваших авторов появится новый контент, он отобразится здесь.

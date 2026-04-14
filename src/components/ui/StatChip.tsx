@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { StyleSheet, View } from "react-native";
 
-import { colors, radii, spacing } from "../../theme";
+import { colors, radii } from "../../theme";
 import { Text } from "./Text";
 
 type StatChipProps = {
@@ -11,7 +11,12 @@ type StatChipProps = {
 };
 
 export function StatChip({ kind, value, isActive = false }: StatChipProps) {
-  const iconName = kind === "likes" && isActive ? "heart" : kind === "likes" ? "heart-outline" : "comment-outline";
+  const iconName =
+    kind === "likes"
+      ? isActive
+        ? "heart"
+        : "heart-outline"
+      : "comment-outline";
   const iconColor = kind === "likes" && isActive ? colors.danger : colors.textMuted;
 
   return (

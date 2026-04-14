@@ -1,66 +1,57 @@
-# Mecenate Feed Test App
+# Mecenate Feed
 
-React Native + Expo test assignment for Mecenate. The app implements a single feed screen with cursor pagination, pull-to-refresh, paid-post placeholders, and retry handling for API failures.
+Тестовое задание на React Native + Expo. В приложении реализован экран ленты публикаций с курсорной пагинацией, pull-to-refresh, обработкой платных постов и экраном ошибки с повторной загрузкой.
 
-## Stack
+## Стек
 
-- Expo (managed workflow)
-- React Native + TypeScript
-- React Query for server state
-- MobX for persisted session state
-- AsyncStorage for UUID token persistence
+- Expo
+- React Native
+- TypeScript
+- React Query
+- MobX
+- AsyncStorage
 
-## How to run
+## Как запустить
 
-1. Install dependencies:
+1. Установить зависимости:
 
 ```bash
 npm install
 ```
 
-2. Start Expo:
+2. Запустить Expo:
 
 ```bash
-npm start
+npx expo start
 ```
 
-3. Open the project in:
+3. Открыть приложение:
 
-- Expo Go on iOS
-- Expo Go on Android
-- or an emulator via `npm run ios` / `npm run android`
+- `i` для iOS Simulator
+- `a` для Android Emulator
+- Expo Go на физическом устройстве
 
-## Scripts
+Если удобнее, можно использовать готовые скрипты:
 
-- `npm start`
-- `npm run ios`
-- `npm run android`
-- `npm run web`
-- `npm run typecheck`
-
-## API
-
-- Base URL: `https://k8s.mectest.ru/test-app`
-- Feed endpoint: `GET /posts`
-
-The app generates a valid UUID on first launch, stores it in AsyncStorage, and sends it as:
-
-```http
-Authorization: Bearer <uuid>
+```bash
+npm run ios
+npm run android
 ```
 
-That UUID is reused on later launches.
+## Переменные окружения
 
-## Assignment Coverage
+Дополнительные переменные окружения не нужны.
 
-- Feed list with avatar, author name, text preview, cover image, likes, comments
-- Cursor pagination on scroll
-- Pull-to-refresh
-- Paid post placeholder when `tier === "paid"` or body is empty
-- Initial error screen with the exact message `Не удалось загрузить публикации` and retry
-- Tokenized, reusable UI primitives
+Приложение работает напрямую с тестовым API:
 
-## Notes
+- `https://k8s.mectest.ru/test-app/posts`
 
-- No extra navigation or detail screens are included because they were outside the assignment scope.
-- No environment variables are required for this implementation.
+Для авторизации на первом запуске генерируется UUID. Он сохраняется в `AsyncStorage` и дальше используется как `Bearer`-токен.
+
+## Проверка
+
+Проверка типов:
+
+```bash
+npm run typecheck
+```

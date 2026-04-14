@@ -7,20 +7,19 @@ import { Text } from "./Text";
 type ErrorStateProps = {
   message: string;
   onRetry: () => void;
-  compact?: boolean;
 };
 
-export function ErrorState({
-  message,
-  onRetry,
-  compact = false,
-}: ErrorStateProps) {
+export function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
-    <View style={[styles.container, compact ? styles.compactContainer : undefined]}>
+    <View style={styles.container}>
       <View style={styles.iconWrap}>
-        <MaterialCommunityIcons color={colors.accent} name="star-four-points-circle-outline" size={54} />
+        <MaterialCommunityIcons
+          color={colors.accent}
+          name="star-four-points-circle-outline"
+          size={54}
+        />
       </View>
-      <Text variant={compact ? "bodyStrong" : "title"} style={styles.message}>
+      <Text variant="title" style={styles.message}>
         {message}
       </Text>
       <Pressable onPress={onRetry} style={styles.button}>
@@ -39,13 +38,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: spacing.xl,
     gap: spacing.md,
-  },
-  compactContainer: {
-    flex: 0,
-    alignItems: "stretch",
-    justifyContent: "flex-start",
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.lg,
   },
   iconWrap: {
     marginBottom: spacing.xs,

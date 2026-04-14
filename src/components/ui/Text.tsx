@@ -9,9 +9,7 @@ import {
 import { colors, typography } from "../../theme";
 
 type TextVariant =
-  | "display"
   | "title"
-  | "cardTitle"
   | "body"
   | "bodyStrong"
   | "meta"
@@ -48,9 +46,7 @@ const styles = StyleSheet.create({
   base: {
     color: colors.text,
   },
-  display: typography.display,
   title: typography.title,
-  cardTitle: typography.cardTitle,
   body: typography.body,
   bodyStrong: typography.bodyStrong,
   meta: typography.meta,
